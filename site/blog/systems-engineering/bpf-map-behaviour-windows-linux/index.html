@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing BPF map behaviour on Windows and Linux - Promtact</title>
+<meta name="description" content="Twelve BPF map API cases, run on Windows and Linux and compared byte for byte in CI.">
+<link rel="canonical" href="https://promtact.com/blog/systems-engineering/bpf-map-behaviour-windows-linux/">
+<link rel="stylesheet" href="/style.css?v=20260930">
+</head>
+<body class="product-page article-page">
+<div class="wrap reading">
+<header class="site"><a class="brand" href="/" aria-label="Promtact home">promtact</a><nav aria-label="Primary navigation"><a href="/">Product</a><a href="/enterprise/">Enterprise</a><a class="active" href="/blog/">Blog</a><a href="/security/">Security</a><a href="mailto:contact@promtact.com">Contact</a></nav></header>
+<main>
+<article class="technical-article">
+  <header class="article-header">
+    <p class="article-meta"><a href="/blog/">Systems Engineering</a><time datetime="2026-12-02">2 December 2026</time></p>
+    <h1>Testing BPF map behaviour on Windows and Linux</h1>
+    <p class="article-subtitle">The same twelve cases, run against both implementations.</p>
+    <p class="article-byline">By hunterinvariants</p>
+  </header>
+
+  <p>In <code>bpf_map_get_next_key()</code>, a <code>NULL</code> input key is perfectly valid. It asks for the first key in the map. A <code>NULL</code> output pointer is a different matter entirely: there is nowhere to write the result. I worked on <a href="https://github.com/microsoft/ebpf-for-windows/pull/5511">eBPF for Windows #5511</a> to compare cases like these against Linux.</p>
+
+  <p>One review comment made the distinction much sharper. The original test for a missing output pointer also passed <code>NULL</code> as the input key. I changed the input to a non-null pointer to a key that wasn&rsquo;t in the one-entry array. The call still had a key to return, so the test now isolates the missing output buffer. The expected result is <code>-EFAULT</code>. <a href="https://github.com/microsoft/ebpf-for-windows/commit/754f5c362d596e5f0f3d8884be128d64f99294b1">Review change <code>754f5c3</code></a>.</p>
+
+  <h2>What CI actually compares</h2>
+
+  <p>The test uses the same C source on both platforms. It covers twelve cases across four public map APIs, including invalid file descriptors, missing required pointers, invalid update flags, and the valid <code>NULL</code> input key. The PR also adjusts Windows argument validation where the results differed from Linux.</p>
+
+  <p>One job runs the cases on Windows Server 2025. Another builds and boots a specific stable Linux kernel and runs the same cases there. A third compares the two tab-separated result files <strong>byte for byte</strong>. I pinned the Linux kernel in <code>.github/linux-stable-version.txt</code> so that a runner update wouldn&rsquo;t silently change the baseline. A separate workflow proposes updates to the pin in a draft PR.</p>
+
+  <h2>What matched</h2>
+
+  <p>In the cross-platform run recorded in the PR, Windows Server 2025 and Linux 7.1.8 produced identical results for all twelve cases. That establishes agreement for those calls in that run, not for the whole BPF API. The change was merged on 6 October 2026 as <code>c00ad8e</code>.</p>
+</article>
+</main>
+<footer class="site"><div class="cols"><div><h3>Product</h3><p><a href="/">Overview</a></p><p><a href="/enterprise/">Enterprise</a></p><p><a href="/blog/">Blog</a></p></div><div><h3>Resources</h3><p><a href="/enterprise/how-it-works/">How it works</a></p><p><a href="/security/">Security</a></p></div><div><h3>Contact</h3><p><a href="mailto:contact@promtact.com">contact@promtact.com</a></p><p><a href="/privacy/">Privacy</a></p><p><a href="/terms/">Terms</a></p><p><a href="/cookies/">Cookies</a></p></div></div><p class="colophon">&copy; 2026 Promtact, Zurich, Switzerland. No cookies, no analytics, no third-party requests on this site.</p></footer>
+</div>
+</body>
+</html>
