@@ -14,7 +14,6 @@ site/                    everything that gets published, and nothing else
   cookies/               there are none
   404.html
   _headers               CSP, HSTS, and the rest
-  .well-known/           security.txt, per RFC 9116
   style.css              the whole design
 README.md                this file, and it stays out of the deployment
 ```
@@ -58,9 +57,8 @@ After removing a file, purge its URL in the dashboard under
 *Caching → Configuration → Purge Cache → Custom Purge*. Deploying alone does
 not do it.
 
-`promtact.com` and `www.promtact.com` are attached in the Pages project. Email
-for `contact@promtact.com` runs on Spacemail through separate MX, SPF, DKIM and
-DMARC records and is untouched by a deploy.
+`promtact.com` and `www.promtact.com` are attached in the Pages project.
+A site deploy does not change mail hosting or DNS records.
 
 ## Working on it locally
 

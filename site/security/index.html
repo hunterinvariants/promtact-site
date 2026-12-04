@@ -4,27 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security - Promtact</title>
-<meta name="description" content="Promtact Enterprise security boundaries and vulnerability reporting.">
+<meta name="description" content="Promtact Enterprise security boundaries.">
 <link rel="stylesheet" href="/style.css?v=20260920">
 </head>
 <body class="policy-page security-page">
 <div class="wrap policy-shell">
-<header class="site"><a class="brand" href="/">promtact</a><nav aria-label="Primary navigation"><a href="/">Product</a><a href="/enterprise/">Enterprise</a><a href="/blog/">Blog</a><a class="active" href="/security/">Security</a><a class="nav-cta" href="mailto:contact@promtact.com">Contact</a></nav></header>
+<header class="site"><a class="brand" href="/">promtact</a><nav aria-label="Primary navigation"><a href="/">Product</a><a href="/enterprise/">Enterprise</a><a href="/blog/">Blog</a><a class="active" href="/security/">Security</a></nav></header>
 <article class="policy-document">
 <h1>Security</h1>
 <p class="updated">Last reviewed 28 September 2026</p>
-<p class="lede">Promtact Enterprise is self-hosted software. This page describes its operating boundary, the security properties worth reporting and the reporting route.</p>
+<p class="lede">Promtact Enterprise is self-hosted software. This page describes its operating boundary and security properties.</p>
 <div class="scope-note"><strong>Scope of this page</strong><p>Enterprise access control, auditability, deployment boundaries and assessment status are summarized in the <a href="/enterprise/#security-review-title">Enterprise security review</a>.</p></div>
-<h2 id="reporting">Reporting a vulnerability</h2>
-<p>Send suspected vulnerabilities privately to <a href="mailto:contact@promtact.com?subject=Promtact%20security%20report">contact@promtact.com</a>. Do not publish exploit details before a fix and coordinated disclosure are available.</p>
-<h2 id="reporting-scope">What is worth reporting</h2>
+<h2 id="reporting-scope">Security-sensitive surfaces</h2>
 <table><tr><th>Surface</th><th>Why it matters</th></tr><tr><td>Authentication and authorization</td><td>A path that bypasses role, tenant, project or execution-scope enforcement.</td></tr><tr><td>Execution isolation</td><td>A way for a job to escape its declared namespace, target or resource boundary.</td></tr><tr><td>Evidence integrity</td><td>A way to alter a signed result without detection or bind it to the wrong execution.</td></tr><tr><td>Secrets</td><td>Credentials exposed through logs, reports, generated manifests or retained resources.</td></tr><tr><td>Cleanup</td><td>Run-owned credentials or privileged resources that remain after documented cleanup.</td></tr></table>
 <h2 id="claims">Bounded claims</h2>
-<p>Each verification result establishes only the properties, faults, versions and execution boundary recorded with it. A documented bound that does not match observed behavior is a valid security or correctness report when accompanied by a reproducible measurement.</p>
+<p>Each verification result establishes only the properties, faults, versions and execution boundary recorded with it. A reproducible measurement can show where observed behavior differs from a documented bound.</p>
 <h2 id="website-security">This website</h2>
-<p>The site is static and served from Cloudflare Pages. It uses no analytics, cookies, third-party scripts or web fonts. Machine-readable contact details are available at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+<p>The site is static and served from Cloudflare Pages. It uses no analytics, cookies, third-party scripts or web fonts.</p>
 </article>
-<footer class="site"><div class="cols"><div><h3>Product</h3><p><a href="/">Overview</a></p><p><a href="/enterprise/">Enterprise</a></p><p><a href="/blog/">Blog</a></p></div><div><h3>Resources</h3><p><a href="/enterprise/how-it-works/">How it works</a></p><p><a href="/security/">Security</a></p><p><a href="/.well-known/security.txt">security.txt</a></p></div><div><h3>Contact</h3><p><a href="mailto:contact@promtact.com">contact@promtact.com</a></p><p><a href="/privacy/">Privacy</a></p><p><a href="/terms/">Terms</a></p><p><a href="/cookies/">Cookies</a></p></div></div><p class="colophon">&copy; 2026 Promtact, Zurich, Switzerland. No cookies, no analytics, no third-party requests on this site.</p></footer>
+<footer class="site"><div class="cols"><div><h3>Product</h3><p><a href="/">Overview</a></p><p><a href="/enterprise/">Enterprise</a></p><p><a href="/blog/">Blog</a></p></div><div><h3>Resources</h3><p><a href="/enterprise/how-it-works/">How it works</a></p><p><a href="/security/">Security</a></p></div><div><h3>Legal</h3><p><a href="/privacy/">Privacy</a></p><p><a href="/terms/">Terms</a></p><p><a href="/cookies/">Cookies</a></p></div></div><p class="colophon">&copy; 2026 Promtact, Zurich, Switzerland. No cookies, no analytics, no third-party requests on this site.</p></footer>
 </div>
 </body>
 </html>
